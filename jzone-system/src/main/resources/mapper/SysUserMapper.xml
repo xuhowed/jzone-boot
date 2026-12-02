@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jzone.system.mapper.SysUserMapper">
+
+    <resultMap id="UserWithRolesMap" type="com.jzone.system.entity.SysUserPO">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="nickname" property="nickname"/>
+        <result column="email" property="email"/>
+        <result column="phone" property="phone"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectUserWithRoles" resultMap="UserWithRolesMap">
+        SELECT u.*
+        FROM jz_sys_user u
+        WHERE u.id = #{userId}
+    </select>
+
+    <select id="selectByUsername" resultType="com.jzone.system.entity.SysUserPO">
+        SELECT *
+        FROM jz_sys_user
+        WHERE username = #{username}
+        LIMIT 1
+    </select>
+
+    <select id="selectPermsByUserId" resultType="java.lang.String">
+        SELECT DISTINCT m.permission_code
+        FROM jz_sys_menu m
+                 INNER JOIN jz_sys_role_menu rm ON m.id = rm.menu_id
+                 INNER JOIN jz_sys_user_role ur ON rm.role_id = ur.role_id
+                 INNER JOIN jz_sys_role r ON ur.role_id = r.id
+        WHERE ur.user_id = #{userId}
+          AND r.status = 1
+          AND m.status = 1
+          AND m.permission_code IS NOT NULL
+          AND m.permission_code != ''
+    </select>
+
+    <select id="selectAllPerms" resultType="java.lang.String">
+        SELECT DISTINCT permission_code
+        FROM jz_sys_menu
+        WHERE status = 1
+          AND permission_code IS NOT NULL
+          AND permission_code != ''
+    </select>
+
+    <select id="selectAdminCountByUserId" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM jz_sys_user u
+                 LEFT JOIN jz_sys_user_role ur ON u.id = ur.user_id
+                 LEFT JOIN jz_sys_role r ON ur.role_id = r.id AND r.status = 1
+        WHERE u.id = #{userId}
+          AND (u.username = 'admin' OR r.role_code = 'admin')
+    </select>
+
+</mapper>

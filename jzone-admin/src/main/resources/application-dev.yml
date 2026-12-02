@@ -1,0 +1,6 @@
+# 本地开发环境配置（仅保留 dev 差异项与 Nacos 动态配置导入）
+# 优先级：application-dev.yml > Nacos(jzone-admin.yaml) > application.yml（本地兜底默认值）
+spring:
+  config:
+    import:
+      - optional:nacos:jzone-admin.yaml?group=DEFAULT_GROUP&refreshEnabled=true
