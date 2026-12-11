@@ -150,7 +150,7 @@ npm run dev
 
 ## 7. 相关项目
 
-- **JZone-Boot** 是轻量级快速开发脚手架 **JZone-Fast** 的企业级多模块升级版；如果你只需要更轻量的单体脚手架，欢迎了解：[JZone-Fast](https://github.com/xuhowed/jzone-boot)
+- **JZone-Boot** 是轻量级快速开发脚手架 **JZone-Fast** 的企业级多模块升级版；如果你只需要更轻量的单体脚手架，欢迎了解：[JZone-Fast](https://github.com/xuhowed/jzone-fast)
 
 ---
 
