@@ -57,7 +57,23 @@ flowchart LR
 
 ---
 
-## 4. 技术栈
+## 4. 界面预览
+
+| 登录页 | 首页工作台 |
+| :---: | :---: |
+| ![登录页](docs/images/login.png) | ![首页工作台](docs/images/dashboard.png) |
+
+| 用户管理 | 菜单管理 |
+| :---: | :---: |
+| ![用户管理](docs/images/system-user.png) | ![菜单管理](docs/images/system-menu.png) |
+
+| 商品管理（EasyExcel 示例） | 中间件体验面板 |
+| :---: | :---: |
+| ![商品管理](docs/images/demo-product.png) | ![中间件体验面板](docs/images/middleware.png) |
+
+---
+
+## 5. 技术栈
 
 ### 后端技术栈
 
@@ -79,16 +95,16 @@ flowchart LR
 
 ---
 
-## 5. 快速开始
+## 6. 快速开始
 
-### 5.1 环境要求
+### 6.1 环境要求
 
 - **JDK**: 17+
 - **Maven**: 3.8+
 - **Node.js**: 18+
 - **Docker / Docker Compose**: 用于一键启动中间件
 
-### 5.2 启动基础中间件
+### 6.2 启动基础中间件
 
 ```bash
 docker compose up -d
@@ -96,7 +112,7 @@ docker compose up -d
 
 > 说明：如在本地 Docker 中启动 RocketMQ Broker，请确保 `rocketmq/broker.conf` 中的 `brokerIP1` 指向当前宿主机可访问地址（如本机局域网 IP 或 `127.0.0.1`）。
 
-### 5.3 初始化数据库
+### 6.3 初始化数据库
 
 使用 `docker compose up -d` 首次启动 MySQL 时会自动执行系统初始化脚本与 Nacos 初始化脚本；若使用外部已有 MySQL，请手动创建数据库 `jzone-boot`（字符集 `utf8mb4`）并按需执行：
 
@@ -104,7 +120,7 @@ docker compose up -d
 - Nacos 配置库（自动创建 `nacos_config` 库）：[sql/nacos-mysql.sql](sql/nacos-mysql.sql)
 - 如需使用 XXL-Job，另执行：[sql/xxl-job.sql](sql/xxl-job.sql)
 
-### 5.4 启动后端
+### 6.4 启动后端
 
 ```bash
 # 编译打包
@@ -116,7 +132,7 @@ java -jar jzone-admin/target/jzone-admin-1.0.0.jar
 
 常用环境变量覆盖示例：`DB_URL`、`DB_USERNAME`、`DB_PASSWORD`、`REDIS_HOST`、`SPRING_DATA_REDIS_PASSWORD`、`NACOS_SERVER_ADDR`、`MINIO_ENDPOINT`、`MINIO_ACCESS_KEY`、`MINIO_SECRET_KEY`。
 
-### 5.5 启动前端
+### 6.5 启动前端
 
 ```bash
 cd jzone-web
@@ -132,12 +148,12 @@ npm run dev
 
 ---
 
-## 6. 相关项目
+## 7. 相关项目
 
 - **JZone-Boot** 是轻量级快速开发脚手架 **JZone-Fast** 的企业级多模块升级版；如果你只需要更轻量的单体脚手架，欢迎了解：[JZone-Fast](https://github.com/xuhowed/jzone-boot)
 
 ---
 
-## 7. 开源协议
+## 8. 开源协议
 
 本项目基于 [MIT License](./LICENSE) 开源，可自由用于学习、个人及商业项目。
